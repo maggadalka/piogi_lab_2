@@ -93,7 +93,7 @@ namespace piogi_lab_2
 
             if (isNegative) result.Append('-');
 
-            result.Append(digits[length - 1]);
+            result.Append(digits[length - 1]);  
 
             for (int i = length - 2; i >= 0; i--)
             {
@@ -290,6 +290,57 @@ namespace piogi_lab_2
             return a.isNegative ? -cmp : cmp;
         }
 
+        // Деление на положительный int (целочисленное, округление вниз)
+        private static BigNumber Divide(BigNumber a, int divisor)
+        {
+            if (divisor == 0) throw new DivideByZeroException();
+            if (a.IsZero) return new BigNumber(0);
+
+            bool negative = a.isNegative;
+            a = a.Clone();
+            if (negative) a.isNegative = false;
+
+            BigNumber result = new BigNumber(a.length);
+            BigNumber remainder = new BigNumber(0);
+
+            for (int i = a.length - 1; i >= 0; i--)
+            {
+                // remainder = remainder * Base + a.digits[i]
+                remainder = Multiply(remainder, Base);
+                remainder = Add(remainder, new BigNumber(a.digits[i]));
+
+                int lo = 0, hi = Base - 1;
+                int digit = 0;
+                while (lo <= hi)
+                {
+                    int mid = (lo + hi) / 2;
+                    if (Compare(Multiply(new BigNumber(divisor), mid), remainder) <= 0)
+                    {
+                        digit = mid;
+                        lo = mid + 1;
+                    }
+                    else
+                    {
+                        hi = mid - 1;
+                    }
+                }
+
+                result.digits[i] = digit;
+                remainder = Subtract(remainder, Multiply(new BigNumber(divisor), digit));
+            }
+
+            result.length = a.length;
+            result.isNegative = negative;
+            result.Normalize();
+            return result;
+        }
+
+        public static BigNumber operator /(BigNumber a, int divisor)
+        {
+            return Divide(a, divisor);
+        }
+
+       
         public static bool operator >(BigNumber a, BigNumber b) => Compare(a, b) > 0;
         public static bool operator <(BigNumber a, BigNumber b) => Compare(a, b) < 0;
         public static bool operator >=(BigNumber a, BigNumber b) => Compare(a, b) >= 0;

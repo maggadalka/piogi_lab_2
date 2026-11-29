@@ -1,0 +1,118 @@
+[
+  {
+    "$type": "CArmoredEnemyTemplate",
+    "Armor": 40,
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0433\u0440\u0440\u0440",
+    "IconName": "troll_1.png",
+    "BaseLife": 100,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 50,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "$type": "CArmoredEnemyTemplate",
+    "Armor": 40,
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0433\u0440\u0440\u0440",
+    "IconName": "troll_1.png",
+    "BaseLife": 100,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 50,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "$type": "CArmoredEnemyTemplate",
+    "Armor": 40,
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0433\u0440\u0440\u0440",
+    "IconName": "troll_1.png",
+    "BaseLife": 100,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 50,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "$type": "CArmoredEnemyTemplate",
+    "Armor": 40,
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0433\u0440\u0440\u0440",
+    "IconName": "troll_1.png",
+    "BaseLife": 100,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 50,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "$type": "CHealingEnemyTemplate",
+    "HealChance": 0.10000000000000001,
+    "HealAmount": 10,
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0440\u0430\u0440",
+    "IconName": "goblin_5.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 30,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "$type": "CHealingEnemyTemplate",
+    "HealChance": 0.10000000000000001,
+    "HealAmount": 10,
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0440\u0430\u0440",
+    "IconName": "goblin_5.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 30,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "$type": "CHealingEnemyTemplate",
+    "HealChance": 0.10000000000000001,
+    "HealAmount": 10,
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0440\u0430\u0440",
+    "IconName": "goblin_5.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 30,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "$type": "CHealingEnemyTemplate",
+    "HealChance": 0.10000000000000001,
+    "HealAmount": 10,
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0440\u0430\u0440",
+    "IconName": "goblin_5.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 30,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "$type": "CHealingEnemyTemplate",
+    "HealChance": 0.10000000000000001,
+    "HealAmount": 10,
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0440\u0430\u0440",
+    "IconName": "goblin_5.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 30,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "$type": "CHealingEnemyTemplate",
+    "HealChance": 0.10000000000000001,
+    "HealAmount": 10,
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0440\u0430\u0440",
+    "IconName": "goblin_5.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 30,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  }
+]

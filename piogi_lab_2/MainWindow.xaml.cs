@@ -142,10 +142,72 @@ namespace piogi_lab_2
                 return;
             }
 
-            enemyList.AddEnemy(NameBox.Text, this.Tag.ToString(), baseLife, lifeMod,
-                               baseGold, goldMod, spawnChance);
+            var selectedType = (EnemyTypeComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString();
+
+            switch (selectedType)
+            {
+                case "Бронированный":
+                    if (!double.TryParse(ArmorBox.Text, out double armor))
+                    {
+                        MessageBox.Show("Проверьте поле брони!");
+                        return;
+                    }
+                    enemyList.AddArmoredEnemy(NameBox.Text, this.Tag.ToString(), baseLife, lifeMod,
+                                              baseGold, goldMod, spawnChance, armor);
+                    break;
+
+                case "Хилящийся":
+                    if (!double.TryParse(HealChanceBox.Text, out double healChance) ||
+                        !int.TryParse(HealAmountBox.Text, out int healAmount))
+                    {
+                        MessageBox.Show("Проверьте поля лечения!");
+                        return;
+                    }
+                    enemyList.AddHealingEnemy(NameBox.Text, this.Tag.ToString(), baseLife, lifeMod,
+                                              baseGold, goldMod, spawnChance, healChance, healAmount);
+                    break;
+
+                case "Обычный":
+                default:
+                    enemyList.AddEnemy(NameBox.Text, this.Tag.ToString(), baseLife, lifeMod,
+                                       baseGold, goldMod, spawnChance);
+                    break;
+            }
 
             RefreshEnemiesList();
+        }
+
+        // добавление типа противника
+        private void EnemyTypeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ArmorLabel == null) return;
+
+            if (EnemyTypeComboBox.SelectedItem is ComboBoxItem item)
+            {
+                string type = item.Content.ToString();
+
+                // Скрываем все дополнительные поля по умолчанию
+                ArmorLabel.Visibility = Visibility.Collapsed;
+                ArmorBox.Visibility = Visibility.Collapsed;
+                HealChanceLabel.Visibility = Visibility.Collapsed;
+                HealChanceBox.Visibility = Visibility.Collapsed;
+                HealAmountLabel.Visibility = Visibility.Collapsed;
+                HealAmountBox.Visibility = Visibility.Collapsed;
+
+                // Показываем нужные для выбранного типа
+                if (type == "Бронированный")
+                {
+                    ArmorLabel.Visibility = Visibility.Visible;
+                    ArmorBox.Visibility = Visibility.Visible;
+                }
+                else if (type == "Хилящийся")
+                {
+                    HealChanceLabel.Visibility = Visibility.Visible;
+                    HealChanceBox.Visibility = Visibility.Visible;
+                    HealAmountLabel.Visibility = Visibility.Visible;
+                    HealAmountBox.Visibility = Visibility.Visible;
+                }
+            }
         }
 
         // удаление противника
@@ -178,17 +240,14 @@ namespace piogi_lab_2
         // редактирование противника из списка
         private void EditBtn_Click(object sender, RoutedEventArgs e)
         {
-            // Проверяем, выбран ли противник
             if (EnemiesListBox.SelectedItem == null)
             {
                 MessageBox.Show("Выберите противника из списка!");
                 return;
             }
 
-            // Запоминаем старое имя (по нему найдём противника)
             string oldName = EnemiesListBox.SelectedItem.ToString();
 
-            // Проверяем поля
             if (string.IsNullOrWhiteSpace(NameBox.Text))
             {
                 MessageBox.Show("Введите имя противника!");
@@ -211,11 +270,41 @@ namespace piogi_lab_2
                 return;
             }
 
-            // Обновляем противника
-            enemyList.UpdateEnemy(oldName, NameBox.Text, this.Tag.ToString(),
-                                  baseLife, lifeMod, baseGold, goldMod, spawnChance);
+            // удаляем старого врага и добавляем нового нужного типа
+            enemyList.DeleteEnemyByName(oldName);
 
-            // Обновляем список на экране
+            var selectedType = (EnemyTypeComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString();
+
+            switch (selectedType)
+            {
+                case "Бронированный":
+                    if (!double.TryParse(ArmorBox.Text, out double armor))
+                    {
+                        MessageBox.Show("Проверьте поле брони!");
+                        return;
+                    }
+                    enemyList.AddArmoredEnemy(NameBox.Text, this.Tag.ToString(), baseLife, lifeMod,
+                                              baseGold, goldMod, spawnChance, armor);
+                    break;
+
+                case "Хилящийся":
+                    if (!double.TryParse(HealChanceBox.Text, out double healChance) ||
+                        !int.TryParse(HealAmountBox.Text, out int healAmount))
+                    {
+                        MessageBox.Show("Проверьте поля лечения!");
+                        return;
+                    }
+                    enemyList.AddHealingEnemy(NameBox.Text, this.Tag.ToString(), baseLife, lifeMod,
+                                              baseGold, goldMod, spawnChance, healChance, healAmount);
+                    break;
+
+                case "Обычный":
+                default:
+                    enemyList.AddEnemy(NameBox.Text, this.Tag.ToString(), baseLife, lifeMod,
+                                       baseGold, goldMod, spawnChance);
+                    break;
+            }
+
             RefreshEnemiesList();
             MessageBox.Show("Противник обновлён!");
         }
@@ -243,12 +332,30 @@ namespace piogi_lab_2
             var enemy = enemyList.GetEnemyByName(EnemiesListBox.SelectedItem.ToString());
             if (enemy == null) return;
 
+            // Заполняем общие поля
             NameBox.Text = enemy.Name;
             BaseLifeBox.Text = enemy.BaseLife.ToString();
             LifeModBox.Text = enemy.LifeModifier.ToString();
             BaseGoldBox.Text = enemy.BaseGold.ToString();
             GoldModBox.Text = enemy.GoldModifier.ToString();
             SpawnChanceBox.Text = enemy.SpawnChance.ToString();
+
+            // определяем тип и выбираем его в ComboBox
+            if (enemy is CArmoredEnemyTemplate armored)
+            {
+                EnemyTypeComboBox.SelectedIndex = 1; 
+                ArmorBox.Text = armored.Armor.ToString();
+            }
+            else if (enemy is CHealingEnemyTemplate healing)
+            {
+                EnemyTypeComboBox.SelectedIndex = 2; 
+                HealChanceBox.Text = healing.HealChance.ToString();
+                HealAmountBox.Text = healing.HealAmount.ToString();
+            }
+            else
+            {
+                EnemyTypeComboBox.SelectedIndex = 0;
+            }
         }
 
         // переход к игровому окну

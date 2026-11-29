@@ -12,7 +12,7 @@ namespace piogi_lab_2
     public partial class GameWindow : Window
     {
         private Player player;
-        private Enemy currentEnemy;
+        private IEnemy currentEnemy;
         private List<CEnemyTemplate> templates;
         private string iconsFolderPath;
         private int currentWave = 1;
@@ -24,6 +24,8 @@ namespace piogi_lab_2
 
         // Контроллер бонусных сфер и активных бонусов
         private CController sphereController;
+
+        private readonly ISaveList<Player> _playerSaver = new PlayerSaver();
 
         public GameWindow(List<CEnemyTemplate> loadedTemplates, string iconsPath)
         {
@@ -99,7 +101,7 @@ namespace piogi_lab_2
             if (totalChance <= 0)
             {
                 CEnemyTemplate fallback = templates[rnd.Next(templates.Count)];
-                currentEnemy = new Enemy(fallback, currentWave);
+                currentEnemy = EnemyFactory.CreateEnemy(fallback, currentWave);
                 UpdateEnemyVisuals(fallback);
                 return;
             }
@@ -122,7 +124,7 @@ namespace piogi_lab_2
             }
 
             //  Создаем врага и обновляем картинку
-            currentEnemy = new Enemy(selectedTemplate, currentWave);
+            currentEnemy = EnemyFactory.CreateEnemy(selectedTemplate, currentWave);
             UpdateEnemyVisuals(selectedTemplate);
         }
 
@@ -271,6 +273,34 @@ namespace piogi_lab_2
                 CooldownUpgradeBtn.Content = "Перезарядка минимальна";
 
             UpdateTimedUI();
+        }
+
+        private void SaveProgressBtn_Click(object sender, RoutedEventArgs e)
+        {
+            var dlg = new Microsoft.Win32.SaveFileDialog();
+            dlg.DefaultExt = "json";
+            dlg.Filter = "JSON files (*.json)|*.json";
+            dlg.FileName = "player_save.json";
+
+            if (dlg.ShowDialog() == true)
+            {
+                _playerSaver.Save(player, dlg.FileName);
+                MessageBox.Show("Прогресс сохранён!");
+            }
+        }
+
+        private void LoadProgressBtn_Click(object sender, RoutedEventArgs e)
+        {
+            var dlg = new Microsoft.Win32.OpenFileDialog();
+            dlg.DefaultExt = "json";
+            dlg.Filter = "JSON files (*.json)|*.json";
+
+            if (dlg.ShowDialog() == true)
+            {
+                player = _playerSaver.Load(dlg.FileName);
+                UpdateUI(); // Обновить отображение уровня, золота и т.д.
+                MessageBox.Show("Прогресс загружен!");
+            }
         }
 
     }

@@ -18,7 +18,13 @@ namespace piogi_lab_2
                 {
                     case "CNormalEnemyTemplate":
                         return JsonSerializer.Deserialize<CNormalEnemyTemplate>(jsonDoc.RootElement.GetRawText(), options);
-                    
+
+                    case "CArmoredEnemyTemplate": 
+                        return JsonSerializer.Deserialize<CArmoredEnemyTemplate>(jsonDoc.RootElement.GetRawText(), options);
+
+                    case "CHealingEnemyTemplate":
+                        return JsonSerializer.Deserialize<CHealingEnemyTemplate>(jsonDoc.RootElement.GetRawText(), options);
+
                     default:
                         throw new NotSupportedException($"Unknown type: {type}");
                 }

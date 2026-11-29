@@ -30,6 +30,25 @@
             <TextBlock Text="Имя противника:"/>
             <TextBox x:Name="NameBox" Margin="0,0,0,10"/>
 
+            <TextBlock Text="Тип противника:"/>
+            <ComboBox x:Name="EnemyTypeComboBox" Margin="0,0,0,10"
+                      SelectionChanged="EnemyTypeComboBox_SelectionChanged">
+                <ComboBoxItem Content="Обычный" IsSelected="True"/>
+                <ComboBoxItem Content="Бронированный"/>
+                <ComboBoxItem Content="Хилящийся"/>
+            </ComboBox>
+
+            <!-- броня (только для бронированного) -->
+            <TextBlock x:Name="ArmorLabel" Text="Броня:" Visibility="Collapsed"/>
+            <TextBox x:Name="ArmorBox" Margin="0,0,0,10" Visibility="Collapsed"/>
+
+            <!-- лечение (только для лечащегося) -->
+            <TextBlock x:Name="HealChanceLabel" Text="Шанс лечения (0-1):" Visibility="Collapsed"/>
+            <TextBox x:Name="HealChanceBox" Margin="0,0,0,10" Visibility="Collapsed"/>
+
+            <TextBlock x:Name="HealAmountLabel" Text="Сила лечения:" Visibility="Collapsed"/>
+            <TextBox x:Name="HealAmountBox" Margin="0,0,0,10" Visibility="Collapsed"/>
+
             <TextBlock Text="Базовое здоровье:"/>
             <TextBox x:Name="BaseLifeBox" Margin="0,0,0,10"/>
 

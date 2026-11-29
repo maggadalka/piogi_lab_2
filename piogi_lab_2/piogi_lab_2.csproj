@@ -88,6 +88,8 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="CActiveBonus.cs" />
+    <Compile Include="CArmoredEnemy.cs" />
+    <Compile Include="CArmoredEnemyTemplate.cs" />
     <Compile Include="CCollectable.cs" />
     <Compile Include="CController.cs" />
     <Compile Include="CCooldownBoost.cs" />
@@ -96,7 +98,11 @@
     <Compile Include="CDamageBoost.cs" />
     <Compile Include="CDamageSphere.cs" />
     <Compile Include="CGoldSphere.cs" />
+    <Compile Include="CHealingEnemy.cs" />
+    <Compile Include="CHealingEnemyTemplate.cs" />
+    <Compile Include="CNormalEnemy.cs" />
     <Compile Include="CNormalEnemyTemplate.cs" />
+    <Compile Include="EnemyFactory.cs" />
     <Compile Include="EnemyTemplateConverter.cs" />
     <Compile Include="GameWindow.xaml.cs">
       <DependentUpon>GameWindow.xaml</DependentUpon>
@@ -117,6 +123,7 @@
     <Compile Include="CEnemyTemplateList.cs" />
     <Compile Include="BigNumber.cs" />
     <Compile Include="Enemy.cs" />
+    <Compile Include="IEnemy.cs" />
     <Compile Include="JsonEnemySaver.cs" />
     <Compile Include="Player.cs" />
     <Compile Include="EnemyIcon.cs" />
@@ -130,6 +137,7 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="PlayerSaver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>

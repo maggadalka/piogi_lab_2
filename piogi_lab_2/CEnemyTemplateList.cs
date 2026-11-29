@@ -7,6 +7,8 @@ namespace piogi_lab_2
     public class CEnemyTemplateList
     {
         private List<CEnemyTemplate> enemies;
+
+        // Сохранение/загрузка через интерфейс
         private readonly ISaveList<List<CEnemyTemplate>> _serializer = new JsonEnemySaver();
 
         public CEnemyTemplateList()
@@ -14,11 +16,30 @@ namespace piogi_lab_2
             enemies = new List<CEnemyTemplate>();
         }
 
+        // Обычный
         public void AddEnemy(string name, string iconName, int baseLife, double lifeModifier,
                              int baseGold, double goldModifier, double spawnChance)
         {
             enemies.Add(new CNormalEnemyTemplate(name, iconName, baseLife, lifeModifier,
                                                   baseGold, goldModifier, spawnChance));
+        }
+
+        // Бронированный
+        public void AddArmoredEnemy(string name, string iconName, int baseLife, double lifeModifier,
+                                    int baseGold, double goldModifier, double spawnChance, double armor)
+        {
+            enemies.Add(new CArmoredEnemyTemplate(name, iconName, baseLife, lifeModifier,
+                                                   baseGold, goldModifier, spawnChance, armor));
+        }
+
+        // Лечащийся
+        public void AddHealingEnemy(string name, string iconName, int baseLife, double lifeModifier,
+                                    int baseGold, double goldModifier, double spawnChance,
+                                    double healChance, int healAmount)
+        {
+            enemies.Add(new CHealingEnemyTemplate(name, iconName, baseLife, lifeModifier,
+                                                   baseGold, goldModifier, spawnChance,
+                                                   healChance, healAmount));
         }
 
         public CEnemyTemplate GetEnemyByName(string name)

@@ -1,0 +1,17 @@
+{
+  "Lvl": 2,
+  "Gold": {},
+  "Damage": {},
+  "UpgradeCost": {},
+  "DamageModifier": 1.2,
+  "UpgradeModifier": 1.5,
+  "Cooldown": {
+    "Duration": 0.25,
+    "CanReduce": true,
+    "Progress": 1,
+    "IsReady": true
+  },
+  "CooldownUpgradeCost": {},
+  "DamageMultiplier": 2,
+  "EffectiveDamage": {}
+}
