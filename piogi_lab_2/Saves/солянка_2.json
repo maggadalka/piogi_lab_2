@@ -1,0 +1,128 @@
+[
+  {
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0433\u0440\u0440\u0440",
+    "IconName": "troll_1.png",
+    "BaseLife": 100,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 50,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0433\u0440\u0440\u0440",
+    "IconName": "troll_1.png",
+    "BaseLife": 100,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 50,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0433\u0440\u0440\u0440",
+    "IconName": "troll_1.png",
+    "BaseLife": 100,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 50,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D",
+    "IconName": "goblin_7.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 20,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D",
+    "IconName": "goblin_7.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 20,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D",
+    "IconName": "goblin_7.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 20,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D",
+    "IconName": "goblin_7.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 20,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D",
+    "IconName": "goblin_7.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 20,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 5,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 5,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 5,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 5,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 5,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  },
+  {
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.29999999999999999,
+    "BaseGold": 5,
+    "GoldModifier": 0.5,
+    "SpawnChance": 0.10000000000000001
+  }
+]

@@ -20,7 +20,7 @@ namespace piogi_lab_2
         public void AddEnemy(string name, string iconName, int baseLife, double lifeModifier,
                              int baseGold, double goldModifier, double spawnChance)
         {
-            enemies.Add(new CEnemyTemplate(name, iconName, baseLife, lifeModifier,
+            enemies.Add(new CNormalEnemyTemplate(name, iconName, baseLife, lifeModifier,
                                             baseGold, goldModifier, spawnChance));
         }
 
@@ -76,7 +76,7 @@ namespace piogi_lab_2
 
             enemies.Remove(oldEnemy);
 
-            enemies.Add(new CEnemyTemplate(newName, iconName, baseLife, lifeModifier,
+            enemies.Add(new CNormalEnemyTemplate(newName, iconName, baseLife, lifeModifier,
                                             baseGold, goldModifier, spawnChance));
         }
 

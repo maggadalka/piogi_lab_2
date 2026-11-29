@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace piogi_lab_2
 {
-    public class CEnemyTemplate
+    public abstract class CEnemyTemplate
     {
         public string Name { get; set; }
         public string IconName { get; set; }
