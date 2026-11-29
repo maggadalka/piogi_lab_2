@@ -1,16 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.IO;
-using System.Text.Json;
 
 namespace piogi_lab_2
 {
     public class CEnemyTemplateList
     {
         private List<CEnemyTemplate> enemies;
+        private readonly ISaveList<List<CEnemyTemplate>> _serializer = new JsonEnemySaver();
 
         public CEnemyTemplateList()
         {
@@ -21,7 +18,7 @@ namespace piogi_lab_2
                              int baseGold, double goldModifier, double spawnChance)
         {
             enemies.Add(new CNormalEnemyTemplate(name, iconName, baseLife, lifeModifier,
-                                            baseGold, goldModifier, spawnChance));
+                                                  baseGold, goldModifier, spawnChance));
         }
 
         public CEnemyTemplate GetEnemyByName(string name)
@@ -56,28 +53,24 @@ namespace piogi_lab_2
 
         public void SaveToJson(string path)
         {
-            string json = JsonSerializer.Serialize(enemies, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(path, json);
+            _serializer.Save(enemies, path);
         }
 
         public void LoadFromJson(string path)
         {
-            if (!File.Exists(path)) return; 
-            string json = File.ReadAllText(path);
-            enemies = JsonSerializer.Deserialize<List<CEnemyTemplate>>(json) ?? new List<CEnemyTemplate>();
+            enemies = _serializer.Load(path);
         }
 
         public void UpdateEnemy(string oldName, string newName, string iconName,
-                        int baseLife, double lifeModifier,
-                        int baseGold, double goldModifier, double spawnChance)
+                                int baseLife, double lifeModifier,
+                                int baseGold, double goldModifier, double spawnChance)
         {
             var oldEnemy = GetEnemyByName(oldName);
             if (oldEnemy == null) return;
 
             enemies.Remove(oldEnemy);
-
             enemies.Add(new CNormalEnemyTemplate(newName, iconName, baseLife, lifeModifier,
-                                            baseGold, goldModifier, spawnChance));
+                                                  baseGold, goldModifier, spawnChance));
         }
 
         public List<CEnemyTemplate> GetAllTemplates()
@@ -85,5 +78,4 @@ namespace piogi_lab_2
             return new List<CEnemyTemplate>(enemies);
         }
     }
-
 }

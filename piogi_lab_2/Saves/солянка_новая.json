@@ -1,0 +1,152 @@
+[
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0433\u0440\u0440\u0440",
+    "IconName": "troll_1.png",
+    "BaseLife": 100,
+    "LifeModifier": 0.5,
+    "BaseGold": 50,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.20000000000000001
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0433\u0440\u0440\u0440",
+    "IconName": "troll_1.png",
+    "BaseLife": 100,
+    "LifeModifier": 0.5,
+    "BaseGold": 50,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.20000000000000001
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D \u0433\u0440\u0440\u0440",
+    "IconName": "troll_1.png",
+    "BaseLife": 100,
+    "LifeModifier": 0.5,
+    "BaseGold": 50,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.20000000000000001
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D",
+    "IconName": "goblin_7.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.5,
+    "BaseGold": 30,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.20000000000000001
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D",
+    "IconName": "goblin_7.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.5,
+    "BaseGold": 30,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.20000000000000001
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D",
+    "IconName": "goblin_7.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.5,
+    "BaseGold": 30,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.20000000000000001
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D",
+    "IconName": "goblin_7.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.5,
+    "BaseGold": 30,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.20000000000000001
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0433\u043E\u0431\u043B\u0438\u043D",
+    "IconName": "goblin_7.png",
+    "BaseLife": 50,
+    "LifeModifier": 0.5,
+    "BaseGold": 30,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.20000000000000001
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.5,
+    "BaseGold": 15,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.5
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.5,
+    "BaseGold": 15,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.5
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.5,
+    "BaseGold": 15,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.5
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.5,
+    "BaseGold": 15,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.5
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.5,
+    "BaseGold": 15,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.5
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.5,
+    "BaseGold": 15,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.5
+  },
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "\u0441\u043A\u0435\u043B\u0435\u043C\u0435\u0439",
+    "IconName": "skeleton_1.png",
+    "BaseLife": 20,
+    "LifeModifier": 0.5,
+    "BaseGold": 15,
+    "GoldModifier": 0.69999999999999996,
+    "SpawnChance": 0.5
+  }
+]
