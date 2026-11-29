@@ -92,6 +92,7 @@
     <Compile Include="CArmoredEnemyTemplate.cs" />
     <Compile Include="CCollectable.cs" />
     <Compile Include="CController.cs" />
+    <Compile Include="CControllerEventArgs.cs" />
     <Compile Include="CCooldownBoost.cs" />
     <Compile Include="CCooldownSphere.cs" />
     <Compile Include="CCooldownTimer.cs" />
@@ -102,6 +103,7 @@
     <Compile Include="CHealingEnemyTemplate.cs" />
     <Compile Include="CNormalEnemy.cs" />
     <Compile Include="CNormalEnemyTemplate.cs" />
+    <Compile Include="EnemyEventArgs.cs" />
     <Compile Include="EnemyFactory.cs" />
     <Compile Include="EnemyTemplateConverter.cs" />
     <Compile Include="GameWindow.xaml.cs">

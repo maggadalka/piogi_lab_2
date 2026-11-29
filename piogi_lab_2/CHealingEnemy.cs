@@ -24,6 +24,7 @@ namespace piogi_lab_2
                 CurrentHealth = CurrentHealth + new BigNumber(HealAmount);
                 if (CurrentHealth > MaxHealth)
                     CurrentHealth = MaxHealth;
+                OnDamaged(); // HP изменилось — уведомляем UI через событие
             }
             else
             {

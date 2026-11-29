@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Input;
@@ -27,6 +26,9 @@ namespace piogi_lab_2
 
         private readonly ISaveList<Player> _playerSaver = new PlayerSaver();
 
+        // Появление / замена противника — окно само подписывается в конструкторе
+        public event EnemyChangedEvent EnemyChanged;
+
         public GameWindow(List<CEnemyTemplate> loadedTemplates, string iconsPath)
         {
             InitializeComponent();
@@ -45,9 +47,10 @@ namespace piogi_lab_2
                 new Size(SphereLayer.ActualWidth, SphereLayer.ActualHeight),
                 () => currentEnemy != null ? currentEnemy.RewardGold : new BigNumber(1));
 
-            // сферы сами рисуются/убираются со слоя
-            sphereController.ObjectSpawned += obj => SphereLayer.Children.Add(obj.getSprite());
-            sphereController.ObjectRemoved += obj => SphereLayer.Children.Remove(obj.getSprite());
+            // Подписки на события — в конструкторе (критерий лабы)
+            sphereController.addObject += AddObjectInScene;
+            sphereController.removeObject += RemoveObjectFromScene;
+            EnemyChanged += OnEnemyChanged;
 
             // размер слоя известен только после отрисовки и может меняться
             SphereLayer.SizeChanged += (s, e) =>
@@ -62,6 +65,81 @@ namespace piogi_lab_2
             SpawnNewEnemy();
 
             UpdateUI();
+        }
+
+        // --- обработчики событий сфер ---
+
+        private void AddObjectInScene(object sender, CControllerEventArgs e)
+        {
+            SphereLayer.Children.Add(e.sprite);
+        }
+
+        private void RemoveObjectFromScene(object sender, CControllerEventArgs e)
+        {
+            SphereLayer.Children.Remove(e.sprite);
+        }
+
+        // --- обработчик смены противника ---
+
+        private void OnEnemyChanged(object sender, EnemyChangedEventArgs e)
+        {
+            // отписка от предыдущего врага, чтобы обработчики не копились
+            if (currentEnemy != null)
+                currentEnemy.Damaged -= OnEnemyDamaged;
+
+            currentEnemy = e.Enemy;
+
+            if (currentEnemy != null)
+                currentEnemy.Damaged += OnEnemyDamaged;
+
+            EnemyNameText.Text = currentEnemy != null ? currentEnemy.Name : "";
+
+            try
+            {
+                if (e.Template != null && !string.IsNullOrEmpty(iconsFolderPath))
+                {
+                    string imagePath = System.IO.Path.Combine(iconsFolderPath, e.Template.IconName);
+                    EnemyImage.Source = new BitmapImage(new Uri(imagePath));
+                }
+            }
+            catch
+            {
+                EnemyImage.Source = null;
+            }
+
+            UpdateHealthUI();
+        }
+
+        // --- обработчик урона ---
+
+        private void OnEnemyDamaged(object sender, EnemyDamagedEventArgs e)
+        {
+            UpdateHealthUI();
+        }
+
+        private void UpdateHealthUI()
+        {
+            if (currentEnemy == null)
+                return;
+
+            HealthText.Text = $"{currentEnemy.CurrentHealth} / {currentEnemy.MaxHealth}";
+
+            HealthBar.Minimum = 0;
+            HealthBar.Maximum = 100;
+
+            try
+            {
+                if (double.TryParse(currentEnemy.CurrentHealth.ToString(), out double currentHP) &&
+                    double.TryParse(currentEnemy.MaxHealth.ToString(), out double maxHP))
+                {
+                    if (maxHP > 0)
+                        HealthBar.Value = (currentHP / maxHP) * 100;
+                }
+            }
+            catch
+            {
+                HealthBar.Value = 0;
+            }
         }
 
         // тик таймера: перезарядка, сферы, активные бонусы
@@ -98,54 +176,36 @@ namespace piogi_lab_2
                 if (t.SpawnChance > 0) totalChance += t.SpawnChance;
             }
 
+            CEnemyTemplate selectedTemplate;
+
             if (totalChance <= 0)
             {
-                CEnemyTemplate fallback = templates[rnd.Next(templates.Count)];
-                currentEnemy = EnemyFactory.CreateEnemy(fallback, currentWave);
-                UpdateEnemyVisuals(fallback);
-                return;
+                selectedTemplate = templates[rnd.Next(templates.Count)];
             }
-
-            //  Выбираем случайное число от 0 до общей суммы
-            double randomValue = rnd.NextDouble() * totalChance;
-            double currentSum = 0;
-            CEnemyTemplate selectedTemplate = templates[0];
-
-            foreach (var template in templates)
+            else
             {
-                if (template.SpawnChance <= 0) continue;
+                double randomValue = rnd.NextDouble() * totalChance;
+                double currentSum = 0;
+                selectedTemplate = templates[0];
 
-                currentSum += template.SpawnChance;
-                if (randomValue <= currentSum)
+                foreach (var template in templates)
                 {
-                    selectedTemplate = template;
-                    break;
+                    if (template.SpawnChance <= 0) continue;
+
+                    currentSum += template.SpawnChance;
+                    if (randomValue <= currentSum)
+                    {
+                        selectedTemplate = template;
+                        break;
+                    }
                 }
             }
 
-            //  Создаем врага и обновляем картинку
-            currentEnemy = EnemyFactory.CreateEnemy(selectedTemplate, currentWave);
-            UpdateEnemyVisuals(selectedTemplate);
+            IEnemy newEnemy = EnemyFactory.CreateEnemy(selectedTemplate, currentWave);
+
+            // UI обновляется через обработчик, а не прямым вызовом UpdateEnemyVisuals
+            EnemyChanged?.Invoke(this, new EnemyChangedEventArgs(newEnemy, selectedTemplate));
         }
-
-        private void UpdateEnemyVisuals(CEnemyTemplate template)
-        {
-            EnemyNameText.Text = currentEnemy.Name;
-
-            try
-            {
-                if (!string.IsNullOrEmpty(iconsFolderPath))
-                {
-                    string imagePath = System.IO.Path.Combine(iconsFolderPath, template.IconName);
-                    EnemyImage.Source = new BitmapImage(new Uri(imagePath));
-                }
-            }
-            catch
-            {
-                EnemyImage.Source = null;
-            }
-        }
-
 
         // клик по врагу
         private void EnemyImage_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -160,15 +220,12 @@ namespace piogi_lab_2
             if (!player.Cooldown.IsReady)
                 return;
 
-            string healthBefore = currentEnemy.CurrentHealth.ToString();
-
-            // урон с учётом активных бонусов
+            // урон с учётом активных бонусов;
+            // полоска HP обновится через событие Damaged
             currentEnemy.TakeDamage(player.EffectiveDamage);
 
             // после удара запускаем перезарядку заново
             player.Cooldown.Reset();
-
-            string healthAfter = currentEnemy.CurrentHealth.ToString();
 
             if (currentEnemy.IsDead())
             {
@@ -180,8 +237,7 @@ namespace piogi_lab_2
             UpdateUI();
         }
 
-
-        // покупка улучгения
+        // покупка улучшения
         private void UpgradeBtn_Click(object sender, RoutedEventArgs e)
         {
             if (player.TryUpgrade())
@@ -213,7 +269,6 @@ namespace piogi_lab_2
             }
         }
 
-
         // то, что меняется каждый тик таймера
         private void UpdateTimedUI()
         {
@@ -232,37 +287,13 @@ namespace piogi_lab_2
             DamageText.Text = player.EffectiveDamage.ToString();
         }
 
-
-        // обновление интерфейса
+        // обновление интерфейса (золото, кнопки; HP — через события)
         private void UpdateUI()
         {
             GoldText.Text = player.Gold.ToString();
             DamageText.Text = player.EffectiveDamage.ToString();
 
-            if (currentEnemy != null)
-            {
-                HealthText.Text = $"{currentEnemy.CurrentHealth} / {currentEnemy.MaxHealth}";
-
-                HealthBar.Minimum = 0;
-                HealthBar.Maximum = 100;
-
-                try
-                {
-                    if (double.TryParse(currentEnemy.CurrentHealth.ToString(), out double currentHP) &&
-                        double.TryParse(currentEnemy.MaxHealth.ToString(), out double maxHP))
-                    {
-                        if (maxHP > 0)
-                        {
-                            double percent = (currentHP / maxHP) * 100;
-                            HealthBar.Value = percent;
-                        }
-                    }
-                }
-                catch
-                {
-                    HealthBar.Value = 0;
-                }
-            }
+            UpdateHealthUI();
 
             BigNumber nextCost = player.Damage * 10;
             UpgradeBtn.Content = $"Улучшить урон (Цена: {nextCost})";
@@ -298,10 +329,9 @@ namespace piogi_lab_2
             if (dlg.ShowDialog() == true)
             {
                 player = _playerSaver.Load(dlg.FileName);
-                UpdateUI(); // Обновить отображение уровня, золота и т.д.
+                UpdateUI();
                 MessageBox.Show("Прогресс загружен!");
             }
         }
-
     }
 }

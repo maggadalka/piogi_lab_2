@@ -26,8 +26,8 @@ namespace piogi_lab_2
         Func<BigNumber> goldBonusProvider;
 
         // окно подписывается и само добавляет/удаляет фигуры на Canvas
-        public event Action<CCollectable> ObjectSpawned;
-        public event Action<CCollectable> ObjectRemoved;
+        public event SceneEvent addObject;
+        public event SceneEvent removeObject;
 
         public CController(double spawnRate, Size sceneSize, Func<BigNumber> goldBonusProvider)
         {
@@ -96,13 +96,13 @@ namespace piogi_lab_2
                 obj = new CCooldownSphere(pos, size, lifetime);
 
             objects.Add(obj);
-            if (ObjectSpawned != null) ObjectSpawned(obj);
+            addObject?.Invoke(this, new CControllerEventArgs(obj.getSprite()));
         }
 
         void remove(CCollectable obj)
         {
             objects.Remove(obj);
-            if (ObjectRemoved != null) ObjectRemoved(obj);
+            removeObject?.Invoke(this, new CControllerEventArgs(obj.getSprite()));
         }
 
         // обновление состояния: вызывается из таймера окна

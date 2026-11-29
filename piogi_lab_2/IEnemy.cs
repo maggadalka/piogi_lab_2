@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace piogi_lab_2
+﻿namespace piogi_lab_2
 {
     public interface IEnemy
     {
@@ -12,6 +6,10 @@ namespace piogi_lab_2
         BigNumber MaxHealth { get; }
         BigNumber CurrentHealth { get; }
         BigNumber RewardGold { get; }
+
+        // UI подписывается и обновляет полоску HP, не залезая в TakeDamage
+        event EnemyDamagedEvent Damaged;
+
         void TakeDamage(BigNumber damage);
         bool IsDead();
     }
