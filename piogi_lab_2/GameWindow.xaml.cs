@@ -98,8 +98,10 @@ namespace piogi_lab_2
             {
                 if (e.Template != null && !string.IsNullOrEmpty(iconsFolderPath))
                 {
-                    string imagePath = System.IO.Path.Combine(iconsFolderPath, e.Template.IconName);
-                    EnemyImage.Source = new BitmapImage(new Uri(imagePath));
+                    string imagePath = IconPaths.ResolveIconFile(iconsFolderPath, e.Template.IconName);
+                    EnemyImage.Source = imagePath != null
+                        ? new BitmapImage(new Uri(imagePath))
+                        : null;
                 }
             }
             catch
@@ -108,6 +110,7 @@ namespace piogi_lab_2
             }
 
             UpdateHealthUI();
+            UpdateEnemyStatsUI();
         }
 
         // --- обработчик урона ---
@@ -140,6 +143,28 @@ namespace piogi_lab_2
             {
                 HealthBar.Value = 0;
             }
+        }
+
+        // Статы противника внизу формы (не прыгают при бонусах сфер)
+        private void UpdateEnemyStatsUI()
+        {
+            if (currentEnemy == null)
+            {
+                EnemyStatsText.Text = "ХП: —";
+                return;
+            }
+
+            var parts = new StringBuilder();
+            parts.Append($"ХП: {currentEnemy.MaxHealth}");
+
+            if (currentEnemy is CArmoredEnemy armored)
+                parts.Append($"   |   Броня: {armored.Armor:0.#}%");
+            else if (currentEnemy is CHealingEnemy healing)
+                parts.Append($"   |   Лечение: {healing.HealAmount} (шанс {healing.HealChance:0.##})");
+            else
+                parts.Append("   |   Тип: обычный");
+
+            EnemyStatsText.Text = parts.ToString();
         }
 
         // тик таймера: перезарядка, сферы, активные бонусы
@@ -275,13 +300,14 @@ namespace piogi_lab_2
             CooldownBar.Value = player.Cooldown.Progress;
             CooldownText.Text = $"Перезарядка: {player.Cooldown.Duration:0.00} с";
 
-            // список активных бонусов с оставшимся временем
+            // бонусы сфер — вверху, в зарезервированной полосе
             StringBuilder sb = new StringBuilder();
             foreach (CActiveBonus bonus in sphereController.ActiveBonuses)
             {
-                sb.AppendLine($"{bonus.Name} ({bonus.TimeLeft:0.0} с)");
+                if (sb.Length > 0) sb.Append("   ·   ");
+                sb.Append($"{bonus.Name} ({bonus.TimeLeft:0.0} с)");
             }
-            BonusesText.Text = sb.ToString().TrimEnd();
+            BonusesText.Text = sb.Length > 0 ? sb.ToString() : "Нет активных бонусов";
 
             // урон мог измениться из-за бонуса
             DamageText.Text = player.EffectiveDamage.ToString();
@@ -294,9 +320,9 @@ namespace piogi_lab_2
             DamageText.Text = player.EffectiveDamage.ToString();
 
             UpdateHealthUI();
+            UpdateEnemyStatsUI();
 
-            BigNumber nextCost = player.Damage * 10;
-            UpgradeBtn.Content = $"Улучшить урон (Цена: {nextCost})";
+            UpgradeBtn.Content = $"Улучшить урон (Цена: {player.UpgradeCost})";
 
             if (player.Cooldown.CanReduce)
                 CooldownUpgradeBtn.Content = $"Быстрее клики (Цена: {player.CooldownUpgradeCost})";

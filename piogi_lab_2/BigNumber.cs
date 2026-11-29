@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Text;
 
 namespace piogi_lab_2
@@ -110,6 +111,42 @@ namespace piogi_lab_2
             }
 
             return result.ToString();
+        }
+
+        // Разбор строки вида "123456" / "-42" (формат ToString)
+        public static BigNumber Parse(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                return new BigNumber(0);
+
+            text = text.Trim();
+            bool negative = false;
+            if (text[0] == '-')
+            {
+                negative = true;
+                text = text.Substring(1);
+            }
+
+            if (text.Length == 0 || text.Any(c => c < '0' || c > '9'))
+                throw new FormatException("Некорректный BigNumber: " + text);
+
+            // режем на группы по 3 цифры справа налево
+            BigNumber result = Allocate((text.Length + 2) / 3);
+            int pos = text.Length;
+            int index = 0;
+            while (pos > 0)
+            {
+                int start = Math.Max(0, pos - 3);
+                string part = text.Substring(start, pos - start);
+                result.digits[index] = int.Parse(part);
+                index++;
+                pos = start;
+            }
+
+            result.length = index;
+            result.isNegative = negative && !result.IsZero;
+            result.Normalize();
+            return result;
         }
 
 

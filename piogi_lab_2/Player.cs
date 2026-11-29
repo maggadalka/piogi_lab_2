@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Text.Json.Serialization;
 
 namespace piogi_lab_2
 {
@@ -26,6 +22,7 @@ namespace piogi_lab_2
         public int DamageMultiplier { get; private set; }
 
         // Урон с учётом активных бонусов — именно он наносится врагу
+        [JsonIgnore]
         public BigNumber EffectiveDamage
         {
             get { return Damage * DamageMultiplier; }
@@ -43,6 +40,22 @@ namespace piogi_lab_2
 
             Cooldown = new CCooldownTimer(0.5);          // 0.5 сек между кликами
             CooldownUpgradeCost = new BigNumber(20);
+            DamageMultiplier = 1;
+        }
+
+        // Восстановление из сейва (временные бонусы сбрасываются)
+        public void ApplySave(int lvl, BigNumber gold, BigNumber damage, BigNumber upgradeCost,
+                              double damageModifier, double upgradeModifier,
+                              double cooldownBaseDuration, BigNumber cooldownUpgradeCost)
+        {
+            Lvl = lvl;
+            Gold = gold ?? new BigNumber(0);
+            Damage = damage ?? new BigNumber(1);
+            UpgradeCost = upgradeCost ?? new BigNumber(10);
+            DamageModifier = damageModifier;
+            UpgradeModifier = upgradeModifier;
+            Cooldown = new CCooldownTimer(cooldownBaseDuration > 0 ? cooldownBaseDuration : 0.5);
+            CooldownUpgradeCost = cooldownUpgradeCost ?? new BigNumber(20);
             DamageMultiplier = 1;
         }
 

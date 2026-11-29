@@ -19,6 +19,9 @@ namespace piogi_lab_2
             elapsed = Duration; // в начале игры клик сразу доступен
         }
 
+        // базовая длительность без временных бонусов (для сейва)
+        public double BaseDuration { get { return baseDuration; } }
+
         // текущая длительность с учётом бонусов
         public double Duration { get { return baseDuration * factor; } }
 

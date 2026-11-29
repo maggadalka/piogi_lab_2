@@ -36,7 +36,8 @@ namespace piogi_lab_2
             LoadIconsBtn.Click += LoadIconsBtn_Click;
             IconsListBox.SelectionChanged += IconsListBox_SelectionChanged;
 
-            LoadIconsFromFolder(".\\Icons");
+            // по умолчанию — только Icons/Monsters
+            LoadIconsFromFolder(IconPaths.FindDefaultIconsFolder());
 
             AddBtn.Click += AddBtn_Click;
             DeleteBtn.Click += DeleteBtn_Click;
@@ -59,21 +60,21 @@ namespace piogi_lab_2
             }
         }
 
-        // метод загрузки иконок
+        // метод загрузки иконок (рекурсивно по подпапкам)
         private void LoadIconsFromFolder(string path)
         {
             if (!System.IO.Directory.Exists(path))
             {
-                MessageBox.Show("Папка не найдена! Выберите другую папку с иконками.");
+                MessageBox.Show("Папка не найдена! Выберите другую папку с иконками.\nИскали: " + path);
                 return;
             }
 
             enemyIcons.Clear();
             IconsListBox.Items.Clear();
 
-            currentIconsPath = path;
+            currentIconsPath = System.IO.Path.GetFullPath(path);
 
-            string[] files = System.IO.Directory.GetFiles(path, "*.png");
+            string[] files = IconPaths.GetAllPngFiles(currentIconsPath);
             foreach (string file in files)
             {
                 enemyIcons.Add(new EnemyIcon
@@ -87,8 +88,9 @@ namespace piogi_lab_2
             {
                 Image image = new Image()
                 {
-                    Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(icon.ImagePath)),
-                    Height = 64
+                    Source = new BitmapImage(new Uri(icon.ImagePath)),
+                    Height = 64,
+                    Tag = icon.Name
                 };
                 IconsListBox.Items.Add(image);
             }
@@ -100,9 +102,10 @@ namespace piogi_lab_2
         {
             if (IconsListBox.SelectedItem is Image selectedImage)
             {
-                string iconName = System.IO.Path.GetFileName(selectedImage.Source.ToString());
+                string iconName = selectedImage.Tag as string
+                    ?? System.IO.Path.GetFileName(selectedImage.Source.ToString());
                 MainEnemyIcon.Source = selectedImage.Source;
-                // сохранение имкни выбранной иконки
+                // сохранение имени выбранной иконки
                 this.Tag = iconName;
             }
         }
@@ -367,10 +370,15 @@ namespace piogi_lab_2
                 return;
             }
 
-            if (string.IsNullOrEmpty(currentIconsPath))
+            if (string.IsNullOrEmpty(currentIconsPath) || enemyIcons.Count == 0)
             {
-                MessageBox.Show("Сначала загрузите иконки в редакторе (нажмите 'Загрузить иконки')!");
-                return;
+                // ещё раз пробуем папку проекта по умолчанию
+                LoadIconsFromFolder(IconPaths.FindDefaultIconsFolder());
+                if (enemyIcons.Count == 0)
+                {
+                    MessageBox.Show("Не найдены иконки. Положите png в папку Icons\\Monsters или нажмите «Загрузить иконки».");
+                    return;
+                }
             }
 
             // Берем сохраненный путь и передаем его в игру

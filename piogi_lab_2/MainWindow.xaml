@@ -5,7 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:piogi_lab_2"
         mc:Ignorable="d"
-        Title="Редактор противников" Height="600" Width="900">
+        Title="Редактор противников"
+        Height="600" Width="900"
+        MinHeight="480" MinWidth="720">
 
     <Window.Background>
         <ImageBrush ImageSource="/Images/background.jpg" Stretch="UniformToFill"/>
@@ -13,85 +15,102 @@
 
     <Grid Margin="10">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="2*"/>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*" MinWidth="140"/>
+            <ColumnDefinition Width="2*" MinWidth="280"/>
+            <ColumnDefinition Width="*" MinWidth="140"/>
         </Grid.ColumnDefinitions>
 
-        <!-- левая колонка со списком противников -->
-        <StackPanel Grid.Column="0">
-            <TextBlock Text="Список противников" FontWeight="Bold"/>
-            <ListBox x:Name="EnemiesListBox" Height="400" 
-                     SelectionChanged="EnemiesListBox_SelectionChanged"/>
-        </StackPanel>
+        <!-- левая колонка: список противников растягивается -->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Список противников" FontWeight="Bold" Margin="0,0,0,5"/>
+            <ListBox Grid.Row="1" x:Name="EnemiesListBox"
+                     SelectionChanged="EnemiesListBox_SelectionChanged"
+                     VerticalAlignment="Stretch" HorizontalAlignment="Stretch"/>
+        </Grid>
 
-        <!-- центральная колонка с полем ввода -->
-        <StackPanel Grid.Column="1" Margin="10,0">
-            <TextBlock Text="Имя противника:"/>
-            <TextBox x:Name="NameBox" Margin="0,0,0,10"/>
+        <!-- центр: форма с прокруткой + кнопки всегда внизу -->
+        <Grid Grid.Column="1" Margin="10,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-            <TextBlock Text="Тип противника:"/>
-            <ComboBox x:Name="EnemyTypeComboBox" Margin="0,0,0,10"
-                      SelectionChanged="EnemyTypeComboBox_SelectionChanged">
-                <ComboBoxItem Content="Обычный" IsSelected="True"/>
-                <ComboBoxItem Content="Бронированный"/>
-                <ComboBoxItem Content="Хилящийся"/>
-            </ComboBox>
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="0,0,8,0">
+                    <TextBlock Text="Имя противника:"/>
+                    <TextBox x:Name="NameBox" Margin="0,0,0,10"/>
 
-            <!-- броня (только для бронированного) -->
-            <TextBlock x:Name="ArmorLabel" Text="Броня:" Visibility="Collapsed"/>
-            <TextBox x:Name="ArmorBox" Margin="0,0,0,10" Visibility="Collapsed"/>
+                    <TextBlock Text="Тип противника:"/>
+                    <ComboBox x:Name="EnemyTypeComboBox" Margin="0,0,0,10"
+                              SelectionChanged="EnemyTypeComboBox_SelectionChanged">
+                        <ComboBoxItem Content="Обычный" IsSelected="True"/>
+                        <ComboBoxItem Content="Бронированный"/>
+                        <ComboBoxItem Content="Хилящийся"/>
+                    </ComboBox>
 
-            <!-- лечение (только для лечащегося) -->
-            <TextBlock x:Name="HealChanceLabel" Text="Шанс лечения (0-1):" Visibility="Collapsed"/>
-            <TextBox x:Name="HealChanceBox" Margin="0,0,0,10" Visibility="Collapsed"/>
+                    <TextBlock x:Name="ArmorLabel" Text="Броня:" Visibility="Collapsed"/>
+                    <TextBox x:Name="ArmorBox" Margin="0,0,0,10" Visibility="Collapsed"/>
 
-            <TextBlock x:Name="HealAmountLabel" Text="Сила лечения:" Visibility="Collapsed"/>
-            <TextBox x:Name="HealAmountBox" Margin="0,0,0,10" Visibility="Collapsed"/>
+                    <TextBlock x:Name="HealChanceLabel" Text="Шанс лечения (0-1):" Visibility="Collapsed"/>
+                    <TextBox x:Name="HealChanceBox" Margin="0,0,0,10" Visibility="Collapsed"/>
 
-            <TextBlock Text="Базовое здоровье:"/>
-            <TextBox x:Name="BaseLifeBox" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="HealAmountLabel" Text="Сила лечения:" Visibility="Collapsed"/>
+                    <TextBox x:Name="HealAmountBox" Margin="0,0,0,10" Visibility="Collapsed"/>
 
-            <TextBlock Text="Модификатор здоровья:"/>
-            <TextBox x:Name="LifeModBox" Margin="0,0,0,10"/>
+                    <TextBlock Text="Базовое здоровье:"/>
+                    <TextBox x:Name="BaseLifeBox" Margin="0,0,0,10"/>
 
-            <TextBlock Text="Базовое золото:"/>
-            <TextBox x:Name="BaseGoldBox" Margin="0,0,0,10"/>
+                    <TextBlock Text="Модификатор здоровья:"/>
+                    <TextBox x:Name="LifeModBox" Margin="0,0,0,10"/>
 
-            <TextBlock Text="Модификатор золота:"/>
-            <TextBox x:Name="GoldModBox" Margin="0,0,0,10"/>
+                    <TextBlock Text="Базовое золото:"/>
+                    <TextBox x:Name="BaseGoldBox" Margin="0,0,0,10"/>
 
-            <TextBlock Text="Шанс появления:"/>
-            <TextBox x:Name="SpawnChanceBox" Margin="0,0,0,10"/>
+                    <TextBlock Text="Модификатор золота:"/>
+                    <TextBox x:Name="GoldModBox" Margin="0,0,0,10"/>
 
-            <TextBlock Text="Иконка противника:"/>
-            <Image x:Name="MainEnemyIcon" Height="64" Margin="0,0,0,10"/>
+                    <TextBlock Text="Шанс появления:"/>
+                    <TextBox x:Name="SpawnChanceBox" Margin="0,0,0,10"/>
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button x:Name="AddBtn" Content="Добавить" Width="90" Margin="5"/>
-                
-                <Button x:Name="DeleteBtn" Content="Удалить" Width="90" Margin="5"/>
+                    <TextBlock Text="Иконка противника:"/>
+                    <Image x:Name="MainEnemyIcon" Height="64" Margin="0,0,0,10"
+                           HorizontalAlignment="Left"/>
+                </StackPanel>
+            </ScrollViewer>
 
-                <Button x:Name="EditBtn" Content="Редактировать" Width="100" Margin="5"/>
+            <!-- ключевые кнопки закреплены внизу -->
+            <StackPanel Grid.Row="1" Margin="0,10,0,0">
+                <WrapPanel HorizontalAlignment="Center">
+                    <Button x:Name="AddBtn" Content="Добавить" Width="90" Margin="5"/>
+                    <Button x:Name="DeleteBtn" Content="Удалить" Width="90" Margin="5"/>
+                    <Button x:Name="EditBtn" Content="Редактировать" Width="100" Margin="5"/>
+                </WrapPanel>
+                <WrapPanel HorizontalAlignment="Center" Margin="0,5,0,0">
+                    <Button x:Name="SaveBtn" Content="Сохранить список" Width="130" Margin="5"/>
+                    <Button x:Name="LoadBtn" Content="Загрузить список" Width="130" Margin="5"/>
+                </WrapPanel>
+                <Button x:Name="StartGameBtn" Content="Играть" Width="250" Margin="5,10,5,0"
+                        HorizontalAlignment="Center"/>
             </StackPanel>
+        </Grid>
 
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
-                <Button x:Name="SaveBtn" Content="Сохранить список" Width="130" Margin="5"/>
-
-                <Button x:Name="LoadBtn" Content="Загрузить список" Width="130" Margin="5"/>
-            </StackPanel>
-            
-                <Button x:Name="StartGameBtn" Content="Играть" Width="250" Margin="0,60,0,0"/>
-            
-        </StackPanel>
-
-        <!-- правая колонка: иконки -->
-        <StackPanel Grid.Column="2">
-            <TextBlock Text="Иконки противников" FontWeight="Bold"/>
-            <Button x:Name="LoadIconsBtn" Content="Загрузить иконки" Margin="0,5"/>
-            
-            <ListBox x:Name="IconsListBox" Height="450" 
-                     SelectionChanged="IconsListBox_SelectionChanged"/>
-        </StackPanel>
+        <!-- правая колонка: иконки растягиваются -->
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Иконки противников" FontWeight="Bold"/>
+            <Button Grid.Row="1" x:Name="LoadIconsBtn" Content="Загрузить иконки" Margin="0,5,0,5"/>
+            <ListBox Grid.Row="2" x:Name="IconsListBox"
+                     SelectionChanged="IconsListBox_SelectionChanged"
+                     VerticalAlignment="Stretch" HorizontalAlignment="Stretch"/>
+        </Grid>
     </Grid>
 </Window>

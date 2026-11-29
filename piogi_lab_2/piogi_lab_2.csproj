@@ -124,8 +124,10 @@
     <Compile Include="CEnemyTemplate.cs" />
     <Compile Include="CEnemyTemplateList.cs" />
     <Compile Include="BigNumber.cs" />
+    <Compile Include="BigNumberJsonConverter.cs" />
     <Compile Include="Enemy.cs" />
     <Compile Include="IEnemy.cs" />
+    <Compile Include="IconPaths.cs" />
     <Compile Include="JsonEnemySaver.cs" />
     <Compile Include="Player.cs" />
     <Compile Include="EnemyIcon.cs" />
@@ -169,27 +171,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Icons\Armor\armor_leather2.png" />
-    <Resource Include="Icons\Armor\armor_plate1.png" />
-    <Resource Include="Icons\Armor\armor_plate3.png" />
-    <Resource Include="Icons\items\bomb_1.png" />
-    <Resource Include="Icons\items\chest_2.png" />
-    <Resource Include="Icons\items\key_1.png" />
-    <Resource Include="Icons\items\potion_2.png" />
-    <Resource Include="Icons\Monsters\goblin_1.png" />
-    <Resource Include="Icons\Monsters\goblin_5.png" />
-    <Resource Include="Icons\Monsters\goblin_7.png" />
-    <Resource Include="Icons\Monsters\goblin_8.png" />
-    <Resource Include="Icons\Monsters\skeleton_1.png" />
-    <Resource Include="Icons\Monsters\skeleton_2.png" />
-    <Resource Include="Icons\Monsters\troll_1.png" />
-    <Resource Include="Icons\Weapon\potion_1.png" />
-    <Resource Include="Icons\Weapon\weapon_axe1.png" />
-    <Resource Include="Icons\Weapon\weapon_axe3.png" />
-    <Resource Include="Icons\Weapon\weapon_club1.png" />
-    <Resource Include="Icons\Weapon\weapon_club3.png" />
-    <Resource Include="Icons\Weapon\weapon_sword1.png" />
-    <Resource Include="Icons\Weapon\weapon_sword3.png" />
+    <!-- Копируем Icons в output, чтобы LoadIconsFromFolder видел файлы -->
+    <Content Include="Icons\**\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Images\background.jpg" />
