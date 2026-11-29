@@ -16,11 +16,20 @@ namespace piogi_lab_2
         // Знак числа (у нуля всегда false)
         private bool isNegative;
 
-        private BigNumber(int size)
+        // Выделяет буфер разрядов. Не путать с конструктором из значения:
+        // внутри класса new BigNumber(int) иначе выбирал бы этот путь вместо long.
+        private static BigNumber Allocate(int capacity)
         {
-            digits = new int[Math.Max(size, 1)];
-            length = 0;
-            isNegative = false;
+            return new BigNumber
+            {
+                digits = new int[Math.Max(capacity, 1)],
+                length = 0,
+                isNegative = false
+            };
+        }
+
+        private BigNumber()
+        {
         }
 
         // Конструктор из обычного числа
@@ -80,7 +89,7 @@ namespace piogi_lab_2
 
         private BigNumber Clone()
         {
-            BigNumber copy = new BigNumber(length);
+            BigNumber copy = Allocate(length);
             Array.Copy(digits, copy.digits, length);
             copy.length = length;
             copy.isNegative = isNegative;
@@ -123,7 +132,7 @@ namespace piogi_lab_2
         private static BigNumber AddAbs(BigNumber a, BigNumber b)
         {
             int maxLength = Math.Max(a.length, b.length);
-            BigNumber result = new BigNumber(maxLength + 1);
+            BigNumber result = Allocate(maxLength + 1);
 
             int carry = 0;
             int i = 0;
@@ -147,7 +156,7 @@ namespace piogi_lab_2
         // |a| - |b|, только при |a| >= |b|
         private static BigNumber SubtractAbs(BigNumber a, BigNumber b)
         {
-            BigNumber result = new BigNumber(a.length);
+            BigNumber result = Allocate(a.length);
             int borrow = 0;
 
             for (int i = 0; i < a.length; i++)
@@ -241,7 +250,7 @@ namespace piogi_lab_2
             long m = Math.Abs((long)multiplier);
 
             // |multiplier| < 1000^4, поэтому хватит 4 дополнительных разрядов
-            BigNumber result = new BigNumber(a.length + 4);
+            BigNumber result = Allocate(a.length + 4);
             long carry = 0;
             int i = 0;
 
@@ -300,7 +309,7 @@ namespace piogi_lab_2
             a = a.Clone();
             if (negative) a.isNegative = false;
 
-            BigNumber result = new BigNumber(a.length);
+            BigNumber result = Allocate(a.length);
             BigNumber remainder = new BigNumber(0);
 
             for (int i = a.length - 1; i >= 0; i--)
